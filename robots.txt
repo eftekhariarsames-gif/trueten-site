@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /beta-check.html
+
+Sitemap: https://truetengolf.com/sitemap.xml

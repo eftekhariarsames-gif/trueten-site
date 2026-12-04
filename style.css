@@ -52,3 +52,23 @@ summary::marker { color: var(--gold); }
 footer.site { border-top: 1px solid var(--line); padding: 26px 0 40px; font-size: 14px; color: var(--muted); }
 footer.site a { color: var(--muted); margin-right: 16px; }
 @media (max-width: 520px) { nav a { margin-left: 12px; font-size: 14px; } body { font-size: 16px; } }
+
+/* Skip link, screenshots strip, steps, two-column grid (added Dec 2026) */
+.skip { position: absolute; left: 12px; top: -48px; padding: 8px 14px; border-radius: 10px; background: var(--gold);
+        color: var(--gold-ink); font-weight: 600; text-decoration: none; z-index: 10; }
+.skip:focus { top: 12px; }
+img { max-width: 100%; height: auto; }
+.shots { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 18px 20px 22px;
+         max-width: 1180px; margin: 18px auto 0; scrollbar-width: thin; }
+.shots img { flex: 0 0 auto; width: 230px; border-radius: 22px; border: 1px solid var(--line); scroll-snap-align: center;
+             background: var(--bg2); }
+.shots:focus-visible { outline: 2px solid var(--gold2); outline-offset: -2px; border-radius: 12px; }
+@media (min-width: 1240px) { .shots { justify-content: center; } }
+ol.steps { counter-reset: step; list-style: none; padding-left: 0; }
+ol.steps li { counter-increment: step; position: relative; padding: 2px 0 2px 52px; margin: 18px 0; }
+ol.steps li::before { content: counter(step); position: absolute; left: 0; top: 0; width: 36px; height: 36px;
+                      border-radius: 50%; border: 1px solid var(--gold); color: var(--gold);
+                      font: 400 18px/34px Georgia, serif; text-align: center; }
+ol.steps b { color: var(--ink); }
+.grid.two { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+.card p:last-child { margin-bottom: 0; }
